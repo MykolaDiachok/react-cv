@@ -9,6 +9,18 @@ const pages = [
   ['contracts/index.html', 'Contracts', '/react-cv/contracts'],
 ];
 
+test('the download button and both public CV URLs serve generated PDFs', async () => {
+  const { document } = new JSDOM(await readFile('dist/index.html', 'utf8')).window;
+  const link = document.querySelector('main a[download]');
+  assert.equal(link?.getAttribute('href'), '/react-cv/resume.pdf');
+  assert.equal(link.textContent.trim(), 'Download PDF');
+  for (const file of ['resume.pdf', 'mykola diachok.pdf']) {
+    const pdf = await readFile('dist/' + file);
+    assert.equal(pdf.subarray(0, 5).toString(), '%PDF-');
+    assert.ok(pdf.subarray(-32).toString().trimEnd().endsWith('%%EOF'));
+  }
+});
+
 for (const [file, name, path] of pages) {
   test(`${name} renders with GitHub Pages navigation`, async () => {
     const html = await readFile(`dist/${file}`, 'utf8');

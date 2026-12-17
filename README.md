@@ -47,6 +47,11 @@ npm run build
 
 The production build is generated into `dist/`.
 
+Astro renders both `/react-cv/resume.pdf` and the legacy `/react-cv/mykola%20diachok.pdf`
+from `src/data/cv-en.ts` at build time. Edit the CV data and experience files,
+then run `npm run check` to rebuild and validate the downloads. Review
+`dist/resume.pdf` for pagination after large changes. Keep generated PDFs out of `public/`.
+
 ### Preview production build
 
 ```bash
