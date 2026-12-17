@@ -107,7 +107,7 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
                     }`}
                   >
                     <div className="flex flex-wrap items-baseline gap-2 min-w-0 text-left">
-                      <h3 className="text-base font-semibold text-gray-800 dark:text-gray-100 truncate">
+                      <h3 className="text-base font-semibold text-gray-800 dark:text-gray-100 break-words">
                         {project.name}
                       </h3>
 
@@ -119,7 +119,7 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
                           >
                             ·
                           </span>
-                          <span className="text-xs text-gray-600 dark:text-gray-400 shrink-0 whitespace-nowrap">
+                          <span className="text-xs text-gray-600 dark:text-gray-400 break-words">
                             <span className="text-gray-500 dark:text-gray-500">Role:</span>{' '}
                             {project.role}
                           </span>

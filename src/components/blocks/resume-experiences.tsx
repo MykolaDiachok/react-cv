@@ -79,7 +79,7 @@ export const ResumeExperience = () => {
                   className="rounded-xl bg-white/80 dark:bg-gray-900/40 px-4 py-3 sm:px-5 sm:py-4"
                 >
                   <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
                         <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                           {exp.jobTitle}

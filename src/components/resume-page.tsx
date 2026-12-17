@@ -9,16 +9,16 @@ export class ResumePage extends Component {
   render() {
     return (
       <Fragment>
-        <div className="pt-14 sm:pt-16 min-h-screen bg-slate-950 text-slate-100">
+        <div className="min-h-screen bg-slate-950 text-slate-100">
           <ResumeProvider>
             <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <section className="sm:col-start-1 sm:row-start-1">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <section className="md:col-start-1 md:row-start-1">
                   <ResumeHeader />
                   <ResumeEducation />
                 </section>
 
-                <aside className="sm:col-start-2 sm:row-start-1">
+                <aside className="md:col-start-2 md:row-start-1">
                   <ResumeDescription />
                 </aside>
 

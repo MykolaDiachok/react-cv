@@ -29,10 +29,7 @@ Some of these projects later became examples to be followed or plans for larger 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <SiteHeader />
-      <main
-        className="mx-auto max-w-7xl px-4 pt-20 sm:pt-24 pb-24 text-left"
-        aria-labelledby={headingId}
-      >
+      <main className="mx-auto max-w-7xl px-4 pt-6 pb-24 text-left" aria-labelledby={headingId}>
         <article
           aria-labelledby={headingId}
           className="rounded-2xl border border-teal-200/40 bg-white/90 p-6 shadow-sm dark:border-teal-800/40 dark:bg-gray-900/60"

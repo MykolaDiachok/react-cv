@@ -4,7 +4,6 @@ import { SiteHeader } from '../shared/site-header.tsx';
 import { MarkdownRenderer } from '../shared/markdown-renderer.tsx';
 import { useResume } from '../../providers/use-resume.ts';
 import mykolaUrl from '../../assets/mykola-icon.png?url';
-import { parsePhoneNumberFromString } from 'libphonenumber-js';
 
 export const ContractPage: React.FC = () => (
   <ResumeProvider>
@@ -16,11 +15,6 @@ const ContractPageBody: React.FC = () => {
   const headingId = 'contract-workspace-heading';
   const { resume } = useResume();
   const { name, title, location, email, phone } = resume;
-
-  const formattedPhone = (() => {
-    const phoneNumber = parsePhoneNumberFromString(phone ?? '', 'HR');
-    return phoneNumber?.formatInternational() ?? phone;
-  })();
 
   const aboutMeMarkdown = `### About me
 I’m a reliable, accountable engineer who cares about outcomes—not just shipping code. I enjoy listening first, understanding the business context, and then turning that understanding into practical, maintainable solutions.
@@ -43,7 +37,7 @@ This is my **Contract Workspace**. Over time, it will include demos and notes ab
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <SiteHeader />
-      <main className="mx-auto max-w-7xl px-4 pt-14 pb-24 sm:pt-16 text-left">
+      <main className="mx-auto max-w-7xl px-4 pt-6 pb-24 text-left">
         <section
           aria-labelledby={headingId}
           className="rounded-2xl border border-teal-200/40 bg-white/90 p-6 shadow-sm dark:border-teal-800/40 dark:bg-gray-900/60"
@@ -85,10 +79,10 @@ This is my **Contract Workspace**. Over time, it will include demos and notes ab
                     )}
                     {phone && (
                       <a
-                        href={`tel:${phone}`}
+                        href={`tel:${phone?.replaceAll(' ', '')}`}
                         className="text-teal-700 hover:underline dark:text-teal-300"
                       >
-                        {formattedPhone}
+                        {phone}
                       </a>
                     )}
                   </div>

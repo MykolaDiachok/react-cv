@@ -1,6 +1,4 @@
 import { useResume } from '../../providers/use-resume.ts';
-import 'rehype-raw';
-import 'highlight.js/styles/github.css';
 import { Fragment } from 'react';
 import { MarkdownRenderer } from '../shared/markdown-renderer.tsx';
 

@@ -17,7 +17,7 @@ export const cvEn: Cv = {
   name: 'Mykola Diachok',
   title: 'Software Engineer',
   email: 'm.diachok@icloud.com',
-  phone: '+385916077610',
+  phone: '+385 91 607 7610',
   description: `🔧 **Full Stack Engineer** with over **20 years of experience** building scalable enterprise-grade web and mobile applications. Expert in full SDLC — from architecture design to deployment and optimization.
 
 ### 💡 Technical Strengths

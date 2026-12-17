@@ -28,6 +28,15 @@ npm run dev
 
 Astro will print the local URL in the terminal.
 
+### Run the checks
+
+Use Node.js 24 and run `npm run check` to lint, type-check, run tests with coverage,
+build the site and verify navigation in the generated HTML. Open
+`coverage/index.html` for the detailed test report.
+
+GitHub Actions runs these checks on pull requests and pushes to branches other
+than `gh-pages`. Deployment remains manual.
+
 ### Build
 
 ```bash

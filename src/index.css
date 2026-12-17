@@ -12,6 +12,8 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    overflow-wrap: anywhere;
   }
 
   body {

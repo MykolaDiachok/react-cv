@@ -1,16 +1,10 @@
 import { useResume } from '../../providers/use-resume.ts';
 import mykolaUrl from '../../assets/mykola-icon.png?url';
-import { parsePhoneNumberFromString } from 'libphonenumber-js';
 import { Fragment } from 'react';
 
 export const ResumeHeader = () => {
   const { resume } = useResume();
   const { name, title, location, email, phone } = resume;
-
-  const formattedPhone = (() => {
-    const phoneNumber = parsePhoneNumberFromString(phone ?? '', 'HR');
-    return phoneNumber?.formatInternational() ?? phone;
-  })();
 
   return (
     <Fragment>
@@ -40,8 +34,11 @@ export const ResumeHeader = () => {
                 </a>
               </p>
               <p>
-                <a href={`tel:${phone}`} className="hover:underline text-teal-300">
-                  {formattedPhone}
+                <a
+                  href={`tel:${phone?.replaceAll(' ', '')}`}
+                  className="hover:underline text-teal-300"
+                >
+                  {phone}
                 </a>
               </p>
             </div>
