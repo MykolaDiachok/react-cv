@@ -1,6 +1,5 @@
 import type { Experience } from '../../models/experience.ts';
 
-// eslint-disable-next-line unicorn/prevent-abbreviations
 export const DevPro: Experience = {
   id: 'devpro',
   jobTitle: 'Senior C# Developer',

@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
-import tailwind from '@astrojs/tailwind';
+import tailwind from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://mykoladiachok.github.io',
@@ -10,11 +10,6 @@ export default defineConfig({
   build: {
     assets: '_astro',
   },
-  integrations: [
-    react(),
-    tailwind({
-      applyBaseStyles: false,
-    }),
-    sitemap(),
-  ],
+  integrations: [react(), sitemap()],
+  vite: { plugins: [tailwind()] },
 });

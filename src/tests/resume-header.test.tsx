@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
-import { vi } from 'vitest';
-import { ResumeHeader } from '../resume-header.tsx';
-import { ResumeProvider } from '../../../providers/resume-provider.tsx';
+import { describe, expect, it, vi } from 'vitest';
+import { ResumeHeader } from '../components/blocks/resume-header.tsx';
+import { ResumeProvider } from '../providers/resume-provider.tsx';
 
 const mockResume = {
   name: 'John Doe',
@@ -11,7 +11,7 @@ const mockResume = {
   phone: '+380991112233',
 };
 
-vi.mock('../../../providers/use-resume.ts', () => ({
+vi.mock('../providers/use-resume.ts', () => ({
   useResume: () => ({ resume: mockResume }),
 }));
 

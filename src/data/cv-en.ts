@@ -1,6 +1,6 @@
 import type { Cv } from '../models/cv.ts';
 import { Intellias } from './experiences/2021-08-intellias.ts';
-import { DevPro as DevelopmentPro } from './experiences/2021-03-dev-pro.ts';
+import { DevPro } from './experiences/2021-03-dev-pro.ts';
 import { ForteGroup } from './experiences/2020-03-forte-group.ts';
 import { TennisPoint } from './experiences/2019-03-tennis-point.ts';
 import { KtUkraine } from './experiences/2017-02-kt-ukraine.ts';
@@ -15,35 +15,32 @@ import { poligraphIzdat } from './experiences/1995-11-poligraph-izdat.ts';
 export const cvEn: Cv = {
   id: 'cv-en',
   name: 'Mykola Diachok',
-  title: 'Software Engineer',
+  title: 'Senior Full Stack Engineer',
+  summary:
+    'I have over 20 years of experience building enterprise software. I modernize legacy systems and deliver cloud applications with .NET, React, Angular and Azure.',
   email: 'm.diachok@icloud.com',
-  phone: '+385916077610',
-  description: `🔧 **Full Stack Engineer** with over **20 years of experience** building scalable enterprise-grade web and mobile applications. Expert in full SDLC — from architecture design to deployment and optimization.
-
-### 💡 Technical Strengths
-
-- Deep expertise in **.NET (C#, ASP.NET Core, Web API)**, **Angular**, and **React**
+  phone: '+385 91 607 7610',
+  description: `- Deep expertise in **.NET (C#, ASP.NET Core, Web API)**, **Angular**, and **React**
 - Strong experience with **Azure DevOps**, **CI/CD pipelines**, and **cloud platforms** (Azure, AWS, GCP)
 - Proven ability to modernize **legacy Win32 systems** into responsive web applications
 - Hands-on knowledge of **MongoDB**, **SQL Server**, **Cosmos DB**, and **Elasticsearch**
 - Familiar with **Microservices**, **SOA**, and **distributed architecture**
 
-### 🚀 Career Highlights
+### Career highlights
 
 - Led migration of legacy systems for clients across **US, UK, and Canada**
 - Designed and delivered REST APIs and real-time integrations
 - Mentored junior engineers and contributed to architecture strategy
 - Built a web portal for EDI visibility, manual control, and monitoring
 
-### 🌍 Other Qualities
+### Professional profile
 
 - Authorized to work in the **EU**
 - Strong in **critical thinking**, **problem solving**, and **team leadership**
-- Passionate about clean architecture, **code refactoring**, and performance tuning
-- Fluent in **English**, **Ukrainian**, **Russian**, and **intermediate Croatian**`,
+- Passionate about clean architecture, **code refactoring**, and performance tuning`,
   experiences: [
     Intellias,
-    DevelopmentPro,
+    DevPro,
     ForteGroup,
     TennisPoint,
     KtUkraine,
@@ -116,7 +113,6 @@ export const cvEn: Cv = {
       link: 'https://int.krok.edu.ua/en/',
     },
   ],
-  summary: '',
   projects: [
     {
       id: 'cafe-pos-suite',
