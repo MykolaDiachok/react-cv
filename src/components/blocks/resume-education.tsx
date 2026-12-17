@@ -10,12 +10,12 @@ export const ResumeEducation = () => {
 
   return (
     <Fragment>
-      <section className="bg-slate-900/50 rounded-lg p-6 mb-6">
-        <h2 className="border-b-2 border-slate-700 pb-2 mb-4">Education</h2>
+      <section className="text-sm text-slate-300">
+        <h2>Education</h2>
         <ul className="space-y-5">
           {educations.map((edu, index) => (
             <li className="" key={index}>
-              <h3 className="not-first:mt-5">{edu.degree}</h3>
+              <h3 className="text-base">{edu.degree}</h3>
               <p>
                 {edu.institutionName} — {edu.location}
               </p>
@@ -30,7 +30,7 @@ export const ResumeEducation = () => {
                     href={edu.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-teal-600 dark:text-teal-400 hover:underline"
+                    className="text-teal-400 hover:underline"
                   >
                     Visit website
                   </a>

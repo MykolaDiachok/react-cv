@@ -16,9 +16,15 @@ for (const [file, name, path] of pages) {
     assert.ok(document.querySelector('main')?.textContent.trim());
     const canonical = document.querySelector('link[rel="canonical"]').href;
     assert.equal(new URL(canonical).pathname.replace(/\/$/, ''), path.replace(/\/$/, ''));
+    const navigation = document.querySelector('nav');
+    const active = navigation.querySelectorAll('a[aria-current="page"]');
+    assert.equal(active.length, 1);
+    assert.equal(active[0].textContent.trim(), name);
     for (const [, label, target] of pages) {
-      const link = document.querySelector(`nav a[href="${target}"]`);
-      assert.equal(link?.textContent.trim(), label);
+      const link = [...navigation.querySelectorAll('a')].find(
+        (item) => item.textContent.trim() === label,
+      );
+      assert.equal(link?.getAttribute('href'), target);
     }
   });
 }

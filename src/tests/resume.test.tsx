@@ -29,9 +29,12 @@ it('uses the current UTC date for an ongoing role', () => {
   }
 });
 
-it('initializes language controls without App', async () => {
-  render(<SiteHeader />);
-  await userEvent.click(screen.getByRole('button', { name: 'EN' }));
+it('marks the active page and offers an email link', () => {
+  render(<SiteHeader current="Projects" />);
+  expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page');
+  expect(screen.getByRole('link', { name: 'Email Mykola' }).getAttribute('href')).toMatch(
+    /^mailto:/,
+  );
 });
 
 it('reveals the last project detail and hides it again', async () => {

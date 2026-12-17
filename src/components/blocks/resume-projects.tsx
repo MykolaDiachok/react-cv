@@ -76,7 +76,7 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
 
   return (
     <Fragment>
-      <h2 className="text-base font-semibold mt-4 mb-2">Projects</h2>
+      {!showDetails && <h2 className="text-base font-semibold mt-4 mb-2">Projects</h2>}
       <section className="text-left">
         <div className="pl-0 sm:pl-1">
           <ul className="space-y-4">
@@ -91,50 +91,50 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
 
               return (
                 <li
-                  key={index}
-                  className={`rounded-2xl border border-slate-200/60 bg-white/90 p-4 shadow-sm transition-colors dark:border-slate-800/60 dark:bg-slate-900/60 ${
-                    doesMatchHighlightedSkill
-                      ? 'ring-1 ring-teal-300/60 dark:ring-teal-500/40'
-                      : 'hover:border-teal-200/60 dark:hover:border-teal-500/30'
+                  key={project.id}
+                  className={`rounded-2xl border border-slate-700 bg-slate-900 p-5 transition-colors ${
+                    doesMatchHighlightedSkill ? 'ring-1 ring-teal-400' : 'hover:border-teal-400'
                   }`}
                 >
                   <button
                     type="button"
                     aria-expanded={isExpanded}
                     onClick={() => toggleDescription(index)}
-                    className={`btn-link mt-1 w-full bg-transparent border-none text-left ${
-                      doesMatchHighlightedSkill ? 'text-teal-600 dark:text-teal-300' : ''
+                    className={`btn-link flex items-center justify-between gap-3 w-full bg-transparent border-none text-left ${
+                      doesMatchHighlightedSkill ? 'text-teal-300' : ''
                     }`}
                   >
                     <div className="flex flex-wrap items-baseline gap-2 min-w-0 text-left">
-                      <h3 className="text-base font-semibold text-gray-800 dark:text-gray-100 break-words">
+                      <span className="text-base font-semibold text-slate-100 break-words">
                         {project.name}
-                      </h3>
+                      </span>
 
                       {shouldShowRole && (
                         <Fragment>
                           <span
                             aria-hidden="true"
-                            className="text-xs text-gray-400 dark:text-gray-500 shrink-0 whitespace-nowrap"
+                            className="text-xs text-slate-400 shrink-0 whitespace-nowrap"
                           >
                             ·
                           </span>
-                          <span className="text-xs text-gray-600 dark:text-gray-400 break-words">
-                            <span className="text-gray-500 dark:text-gray-500">Role:</span>{' '}
-                            {project.role}
+                          <span className="text-xs text-slate-400 break-words">
+                            <span className="text-slate-400">Role:</span> {project.role}
                           </span>
                         </Fragment>
                       )}
                     </div>
+                    <span aria-hidden="true" className="text-xl">
+                      {isExpanded ? '−' : '+'}
+                    </span>
                   </button>
 
                   <div hidden={!isExpanded} className="mt-3">
                     <div
-                      className={`rounded-xl border border-slate-100/60 bg-white/80 p-4 dark:border-slate-800/50 dark:bg-slate-900/40 ${
+                      className={`rounded-xl border border-slate-800 bg-slate-950/60 p-4 ${
                         doesMatchHighlightedSkill ? 'shadow-inner shadow-teal-500/10' : ''
                       }`}
                     >
-                      <div className="prose prose-sm dark:prose-invert max-w-none">
+                      <div className="prose prose-sm prose-invert prose-slate max-w-none">
                         <MarkdownRenderer content={project.description} />
                       </div>
                     </div>
@@ -143,7 +143,7 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
                       <div className="mt-4 space-y-4">
                         {(project.skills?.length ?? 0) > 0 && (
                           <div>
-                            <p className="text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
+                            <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
                               Skills
                             </p>
                             <div className="mt-1 flex flex-wrap gap-1.5">
@@ -156,7 +156,7 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
                               ].map((skill) => (
                                 <span
                                   key={skill}
-                                  className="rounded-full border border-teal-200/60 px-2 py-0.5 text-xs text-teal-700 dark:border-teal-700/60 dark:text-teal-200"
+                                  className="rounded-full border border-teal-800 px-2 py-0.5 text-xs text-teal-200"
                                 >
                                   {skill}
                                 </span>
@@ -167,10 +167,10 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
 
                         {(project.achievements?.length ?? 0) > 0 && (
                           <div>
-                            <p className="text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
+                            <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
                               Key achievements
                             </p>
-                            <ul className="mt-1 list-disc pl-5 text-sm text-gray-700 dark:text-gray-200">
+                            <ul className="mt-1 list-disc pl-5 text-sm text-slate-200">
                               {(project.achievements ?? []).map((achievement, achievementIndex) => (
                                 <li key={achievementIndex}>
                                   <MarkdownRenderer content={achievement} />
@@ -182,10 +182,10 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
 
                         {project.impact && (
                           <div>
-                            <p className="text-xs uppercase tracking-[0.2em] text-gray-500 dark:text-gray-400">
+                            <p className="text-xs uppercase tracking-[0.2em] text-slate-400">
                               Impact
                             </p>
-                            <div className="mt-1 prose prose-sm dark:prose-invert max-w-none">
+                            <div className="mt-1 prose prose-sm prose-invert prose-slate max-w-none">
                               <MarkdownRenderer content={project.impact} />
                             </div>
                           </div>

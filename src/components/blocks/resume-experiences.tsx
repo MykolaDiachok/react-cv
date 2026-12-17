@@ -61,12 +61,10 @@ export const ResumeExperience = () => {
 
   return (
     <Fragment>
-      <div className="mt-10">
-        <h2 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-gray-100 mb-4">
-          Experience
-        </h2>
+      <div className="min-w-0">
+        <h2>Experience</h2>
         <section className="text-left">
-          <ul className="space-y-4">
+          <ul className="space-y-5">
             {experiences.map((exp, index) => {
               const isExpanded = expandedIndices.has(index);
               const hasKeyFeatures = !!exp.keyFeatures && exp.keyFeatures.length > 0;
@@ -75,16 +73,16 @@ export const ResumeExperience = () => {
 
               return (
                 <li
-                  key={index}
-                  className="rounded-xl bg-white/80 dark:bg-gray-900/40 px-4 py-3 sm:px-5 sm:py-4"
+                  key={exp.id}
+                  className="rounded-2xl border border-slate-800 bg-slate-900 p-5 sm:p-6"
                 >
-                  <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+                  <div className="flex flex-col gap-5">
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
-                        <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
+                        <h3 className="mb-0 text-lg font-semibold text-slate-100">
                           {exp.jobTitle}
                         </h3>
-                        <span className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+                        <span className="text-xs sm:text-sm text-slate-400">
                           {formatResumeDate(exp.startDate)} –{' '}
                           {exp.endDate ? formatResumeDate(exp.endDate) : 'Present'}
                           {' ('}
@@ -92,26 +90,25 @@ export const ResumeExperience = () => {
                           {')'}
                         </span>
                       </div>
-                      <p
-                        className="mt-1 text-sm font-medium text-teal-700 dark:text-teal-300"
-                        title={exp.companyDescription}
-                      >
-                        {exp.companyName} {exp.companyNameLocal ? `(${exp.companyNameLocal})` : ''}{' '}
-                        {exp.location ? `— ${exp.location}` : ''}
-                      </p>
-                      {exp.link && (
-                        <p className="mt-1 text-xs sm:text-sm">
+                      <p className="text-sm text-slate-400" title={exp.companyDescription}>
+                        {exp.link ? (
                           <a
                             href={exp.link}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-teal-600 dark:text-teal-400 hover:underline"
+                            className="font-semibold"
                           >
-                            Visit website
+                            {exp.companyName} ↗
                           </a>
-                        </p>
-                      )}
-                      <div className="mt-3 prose prose-sm dark:prose-invert max-w-none">
+                        ) : (
+                          <span className="font-semibold text-teal-300">{exp.companyName}</span>
+                        )}{' '}
+                        {exp.companyNameLocal && exp.companyNameLocal !== exp.companyName
+                          ? '(' + exp.companyNameLocal + ')'
+                          : ''}{' '}
+                        {exp.location && ' · ' + exp.location}
+                      </p>
+                      <div className="mt-3 prose prose-sm prose-invert prose-slate max-w-none">
                         <MarkdownRenderer content={exp.shotDescription} />
                       </div>
 
@@ -127,7 +124,7 @@ export const ResumeExperience = () => {
                           </button>
 
                           <div hidden={!isExpanded} className="mt-3">
-                            <div className="prose prose-sm dark:prose-invert max-w-none">
+                            <div className="prose prose-sm prose-invert prose-slate max-w-none">
                               <ul className="list-disc list-outside space-y-1 pl-5">
                                 {exp.keyFeatures!.map((feature, index_) => (
                                   <li key={index_}>
@@ -148,7 +145,7 @@ export const ResumeExperience = () => {
                       )}
                     </div>
                     {aggregatedSkills.length > 0 && (
-                      <div className="w-full lg:w-64 xl:w-72">
+                      <div className="w-full">
                         <Skills
                           skills={aggregatedSkills}
                           selectedSkills={skillsForExperience}

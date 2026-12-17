@@ -8,12 +8,5 @@ const description =
 ---
 
 <BaseLayout title={title} description={description}>
-  <!-- Static SEO content for crawlers (Bing/AI). -->
-  <header class="sr-only">
-    <h1>{title}</h1>
-    <p>{description}</p>
-  </header>
-
-  <!-- Interactive resume UI -->
   <App client:load />
 </BaseLayout>
