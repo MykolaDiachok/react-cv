@@ -1,4 +1,4 @@
 {
   "extends": "./tsconfig.app.json",
-  "include": ["src", "astro.config.ts", "vitest.config.ts", "scripts"]
+  "include": ["src", "astro.config.ts", "vitest.config.ts"]
 }

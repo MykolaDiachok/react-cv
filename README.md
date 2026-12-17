@@ -16,8 +16,10 @@ Live site: https://mykoladiachok.github.io/react-cv/
 
 ### Install dependencies
 
+Use Node.js 24 and npm. Astro generates the sitemap during the build.
+
 ```bash
-npm install
+npm ci
 ```
 
 ### Run locally (dev)
