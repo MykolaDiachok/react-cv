@@ -107,6 +107,9 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
                     <div className="flex flex-wrap items-baseline gap-2 min-w-0 text-left">
                       <span className="text-base font-semibold text-slate-100 break-words">
                         {project.name}
+                        {project.maturity && (
+                          <span className="ml-2 text-sm text-teal-300">{project.maturity}</span>
+                        )}
                       </span>
 
                       {shouldShowRole && (

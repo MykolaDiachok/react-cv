@@ -1,6 +1,6 @@
-import { calculateDuration, formatResumeDate } from '../../resume-dates.ts';
+import { calculateDuration, formatPeriod } from '../../resume-dates.ts';
 import { useResume } from '../../providers/use-resume.ts';
-import { Fragment, useState } from 'react';
+import { Fragment, useState, useSyncExternalStore } from 'react';
 import { MarkdownRenderer } from '../shared/markdown-renderer.tsx';
 import { Skills } from '../shared/skills.tsx';
 import { ResumeProjects } from './resume-projects.tsx';
@@ -38,7 +38,15 @@ const collectUniqueSkills = (
   return orderedSkills;
 };
 
-export const ResumeExperience = () => {
+const today = () => new Date().toISOString().slice(0, 10);
+const subscribeToFocus = (refresh: () => void) => {
+  window.addEventListener('focus', refresh);
+  return () => window.removeEventListener('focus', refresh);
+};
+
+export const ResumeExperience = ({ builtOn }: { builtOn?: string }) => {
+  // Hydrate with the static page's date, then refresh ongoing roles on the client.
+  const asOf = useSyncExternalStore(subscribeToFocus, today, () => builtOn ?? today());
   const { resume } = useResume();
   const { experiences } = resume;
 
@@ -83,10 +91,9 @@ export const ResumeExperience = () => {
                           {exp.jobTitle}
                         </h3>
                         <span className="text-xs sm:text-sm text-slate-400">
-                          {formatResumeDate(exp.startDate)} –{' '}
-                          {exp.endDate ? formatResumeDate(exp.endDate) : 'Present'}
+                          {formatPeriod(exp.startDate, exp.endDate)}
                           {' ('}
-                          {calculateDuration(exp.startDate, exp.endDate)}
+                          {calculateDuration(exp.startDate, exp.endDate ?? new Date(asOf))}
                           {')'}
                         </span>
                       </div>
@@ -108,9 +115,12 @@ export const ResumeExperience = () => {
                           : ''}{' '}
                         {exp.location && ' · ' + exp.location}
                       </p>
-                      <div className="mt-3 prose prose-sm prose-invert prose-slate max-w-none">
-                        <MarkdownRenderer content={exp.shotDescription} />
-                      </div>
+                      {exp.careerNote && <p className="text-sm text-slate-300">{exp.careerNote}</p>}
+                      {exp.shotDescription && (
+                        <div className="mt-3 prose prose-sm prose-invert prose-slate max-w-none">
+                          <MarkdownRenderer content={exp.shotDescription} />
+                        </div>
+                      )}
 
                       {hasKeyFeatures && (
                         <div className="mt-3">

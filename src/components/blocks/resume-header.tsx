@@ -5,7 +5,7 @@ const pdfUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'resume.pdf';
 
 export const ResumeHeader = () => {
   const { resume } = useResume();
-  const { name, title, email, phone, summary } = resume;
+  const { name, title, email, phone, summary, profiles, workAuthorization } = resume;
   return (
     <header className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-5 border-b border-slate-800 py-8 sm:gap-x-8 sm:py-12 lg:grid-cols-[auto_1fr_auto]">
       <img
@@ -20,12 +20,15 @@ export const ResumeHeader = () => {
         </h1>
         <p className="m-0 text-sm font-medium text-teal-300 sm:text-xl">{title}</p>
       </div>
-      {summary && (
-        <p className="col-span-full m-0 max-w-xl text-[15px] leading-relaxed text-slate-300 sm:col-span-1 sm:col-start-2 sm:self-start sm:text-base">
-          {summary}
+      <div className="col-span-full m-0 max-w-xl text-[15px] leading-relaxed text-slate-300 sm:col-span-1 sm:col-start-2 sm:self-start sm:text-base">
+        <p>{summary}</p>
+        <p className="m-0 text-sm font-medium text-slate-200">
+          {resume.specialization.join(' · ')}
         </p>
-      )}
+      </div>
       <div className="col-span-full flex flex-wrap items-center gap-x-5 gap-y-2 text-sm lg:col-start-3 lg:row-start-1 lg:row-span-2 lg:grid lg:gap-3 lg:border-l lg:border-slate-700 lg:pl-8">
+        <span className="text-slate-200">{resume.location}</span>
+        {workAuthorization && <span className="text-slate-300">{workAuthorization}</span>}
         <a className="text-slate-200" href={'mailto:' + email}>
           {email}
         </a>
@@ -35,8 +38,12 @@ export const ResumeHeader = () => {
           </a>
         )}
         <div className="flex gap-5 font-medium">
-          <a href="https://www.linkedin.com/in/mykola-d-5999b913">LinkedIn ↗</a>
-          <a href="https://github.com/MykolaDiachok">GitHub ↗</a>
+          <a href={profiles.linkedIn} rel="noopener noreferrer">
+            LinkedIn ↗
+          </a>
+          <a href={profiles.github} rel="noopener noreferrer">
+            GitHub ↗
+          </a>
         </div>
         <a
           href={pdfUrl}
@@ -57,6 +64,9 @@ export const ResumeHeader = () => {
             <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
           </svg>
           Download PDF
+        </a>
+        <a className="lg:hidden" href="#ai-engineering">
+          AI Engineering &amp; Automation ↓
         </a>
       </div>
     </header>

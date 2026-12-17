@@ -32,7 +32,7 @@ I’m at my best when I can help a team improve the way they deliver value: simp
 - **Performance & cost:** faster systems, optimized queries, and a better time-to-market.
 
 ### Why this page exists
-This is my **Contract Workspace**. Over time, it will include demos and notes about contract workflow automation, data validation, and practical AI-assisted approaches. If you’d like to discuss collaboration, feel free to reach out using the contact details below.`;
+I’m developing tools to extract structured data from contracts and validate it with human review. See my [AI engineering work](${import.meta.env.BASE_URL.replace(/\/?$/, '/')}#ai-engineering) or use the contact details above to discuss a project.`;
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">

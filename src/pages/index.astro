@@ -1,12 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import App from '../app';
-
-const title = 'Mykola Diachok - Senior Full Stack Developer';
-const description =
-  'Senior Full Stack Developer with experience in .NET, React, Angular, Azure, CI/CD, and enterprise systems. CV, experience, projects, and skills.';
 ---
 
-<BaseLayout title={title} description={description}>
-  <App client:load />
+<BaseLayout>
+  <App client:load builtOn={new Date().toISOString().slice(0, 10)} />
 </BaseLayout>
