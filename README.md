@@ -37,7 +37,7 @@ build the site and verify navigation in the generated HTML. Open
 `coverage/index.html` for the detailed test report.
 
 GitHub Actions runs these checks on pull requests and pushes to branches other
-than `gh-pages`. Deployment remains manual.
+than `gh-pages`. Only successful runs on `master` publish the site.
 
 ### Build
 
@@ -55,15 +55,9 @@ npm run preview
 
 ## Deploy (GitHub Pages)
 
-This project is configured to deploy to GitHub Pages under the `/react-cv/` base path.
-
-```bash
-npm run deploy
-```
-
-Notes:
-- The deploy script publishes `dist/` to the `gh-pages` branch.
-- A `.nojekyll` file is generated during deploy to ensure GitHub Pages serves the `/_astro/` assets folder.
+Set the Pages source to **GitHub Actions**. Each push to `master` publishes
+the tested `dist/` artifact at `/react-cv/`. To republish, run **CI** manually
+from the Actions tab with `master` selected.
 
 ## Project structure (high level)
 
