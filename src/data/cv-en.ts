@@ -99,7 +99,7 @@ export const cvEn: Cv = {
       fieldOfStudy: 'FAEP Specialist’s',
       description:
         'Specialist in Computer Science, specializing in software development and systems engineering.',
-      link: 'https://kntu.kr.ua/',
+      link: 'https://kntu.kr.ua/en',
     },
     {
       id: 'Krok',
