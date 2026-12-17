@@ -19,6 +19,7 @@
     "@tailwindcss/typography": "^0.5.19",
     "@tailwindcss/vite": "^4.1.18",
     "framer-motion": "^12.23.26",
+    "i18next": "^25.7.3",
     "libphonenumber-js": "^1.12.31",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",

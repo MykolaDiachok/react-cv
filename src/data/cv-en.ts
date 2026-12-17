@@ -1,6 +1,6 @@
 import type { Cv } from '../models/cv.ts';
 import { Intellias } from './experiences/2021-08-intellias.ts';
-import { DevPro as DevelopmentPro } from './experiences/2021-03-dev-pro.ts';
+import { DevPro } from './experiences/2021-03-dev-pro.ts';
 import { ForteGroup } from './experiences/2020-03-forte-group.ts';
 import { TennisPoint } from './experiences/2019-03-tennis-point.ts';
 import { KtUkraine } from './experiences/2017-02-kt-ukraine.ts';
@@ -43,7 +43,7 @@ export const cvEn: Cv = {
 - Fluent in **English**, **Ukrainian**, **Russian**, and **intermediate Croatian**`,
   experiences: [
     Intellias,
-    DevelopmentPro,
+    DevPro,
     ForteGroup,
     TennisPoint,
     KtUkraine,

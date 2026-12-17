@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ResumeHeader } from '../resume-header.tsx';
 import { ResumeProvider } from '../../../providers/resume-provider.tsx';
 

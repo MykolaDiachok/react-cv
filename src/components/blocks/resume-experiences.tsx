@@ -1,3 +1,4 @@
+import { calculateDuration, formatResumeDate } from '../../resume-dates.ts';
 import { useResume } from '../../providers/use-resume.ts';
 import { Fragment, useState } from 'react';
 import { MarkdownRenderer } from '../shared/markdown-renderer.tsx';
@@ -35,32 +36,6 @@ const collectUniqueSkills = (
   }
 
   return orderedSkills;
-};
-
-const calculateDuration = (startDateString: Date, endDateString?: Date | null): string => {
-  const startDate = new Date(startDateString);
-  const endDate = endDateString ? new Date(endDateString) : new Date();
-
-  let years = endDate.getFullYear() - startDate.getFullYear();
-  let months = endDate.getMonth() - startDate.getMonth();
-
-  if (endDate.getDate() < startDate.getDate()) {
-    months--;
-  }
-
-  if (months < 0) {
-    years--;
-    months += 12;
-  }
-
-  if (years === 0 && months === 0) {
-    months = 1;
-  }
-
-  const yearString = years > 0 ? `${years} year${years > 1 ? 's' : ''}` : '';
-  const monthString = months > 0 ? `${months} month${months > 1 ? 's' : ''}` : '';
-
-  return [yearString, monthString].filter(Boolean).join(' ');
 };
 
 export const ResumeExperience = () => {
@@ -110,8 +85,8 @@ export const ResumeExperience = () => {
                           {exp.jobTitle}
                         </h3>
                         <span className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
-                          {new Date(exp.startDate).toLocaleDateString()} –{' '}
-                          {exp.endDate ? new Date(exp.endDate).toLocaleDateString() : 'Present'}
+                          {formatResumeDate(exp.startDate)} –{' '}
+                          {exp.endDate ? formatResumeDate(exp.endDate) : 'Present'}
                           {' ('}
                           {calculateDuration(exp.startDate, exp.endDate)}
                           {')'}
@@ -144,17 +119,14 @@ export const ResumeExperience = () => {
                         <div className="mt-3">
                           <button
                             type="button"
+                            aria-expanded={isExpanded}
                             onClick={() => toggleFeatures(index)}
                             className="btn-link bg-transparent border-none"
                           >
                             {isExpanded ? 'Hide more' : 'More'}
                           </button>
 
-                          <div
-                            className={`overflow-hidden transition-all duration-200 ${
-                              isExpanded ? 'max-h-500 mt-2' : 'max-h-0'
-                            }`}
-                          >
+                          <div hidden={!isExpanded} className="mt-3">
                             <div className="prose prose-sm dark:prose-invert max-w-none">
                               <ul className="list-disc list-outside space-y-1 pl-5">
                                 {exp.keyFeatures!.map((feature, index_) => (
@@ -181,33 +153,11 @@ export const ResumeExperience = () => {
                           skills={aggregatedSkills}
                           selectedSkills={skillsForExperience}
                           onToggle={(skill) => {
-                            let updatedSelection: Set<string> | undefined;
-
-                            setSelectedSkills((previousSkills) => {
-                              const next = new Map<number, Set<string>>();
-                              for (const [key, value] of Object.entries(previousSkills)) {
-                                next.set(Number(key), new Set(value));
-                              }
-
-                              const currentSet = new Set(next.get(index) ?? []);
-                              if (currentSet.has(skill)) {
-                                currentSet.delete(skill);
-                              } else {
-                                currentSet.add(skill);
-                              }
-
-                              updatedSelection = currentSet;
-
-                              if (currentSet.size > 0) {
-                                next.set(index, currentSet);
-                              } else {
-                                next.delete(index);
-                              }
-
-                              return Object.fromEntries(next);
-                            });
-
-                            if ((updatedSelection?.size ?? 0) > 0) {
+                            const selection = new Set(skillsForExperience);
+                            if (selection.has(skill)) selection.delete(skill);
+                            else selection.add(skill);
+                            setSelectedSkills((previous) => ({ ...previous, [index]: selection }));
+                            if (selection.size > 0) {
                               setExpandedIndices((previousIndices) => {
                                 const newIndices = new Set(previousIndices);
                                 newIndices.add(index);

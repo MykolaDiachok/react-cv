@@ -1,6 +1,5 @@
-/* eslint-disable no-unused-vars */
 import React, { createContext, useContext, useMemo } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useTranslation } from '../i18n/index.ts';
 import type { Cv } from '../models/cv.ts';
 import { cvEn } from '../data/cv-en.ts';
 

@@ -100,6 +100,7 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
                 >
                   <button
                     type="button"
+                    aria-expanded={isExpanded}
                     onClick={() => toggleDescription(index)}
                     className={`btn-link mt-1 w-full bg-transparent border-none text-left ${
                       doesMatchHighlightedSkill ? 'text-teal-600 dark:text-teal-300' : ''
@@ -127,11 +128,7 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
                     </div>
                   </button>
 
-                  <div
-                    className={`overflow-hidden transition-all duration-300 ease-in-out ${
-                      isExpanded ? 'max-h-screen mt-3' : 'max-h-0'
-                    }`}
-                  >
+                  <div hidden={!isExpanded} className="mt-3">
                     <div
                       className={`rounded-xl border border-slate-100/60 bg-white/80 p-4 dark:border-slate-800/50 dark:bg-slate-900/40 ${
                         doesMatchHighlightedSkill ? 'shadow-inner shadow-teal-500/10' : ''

@@ -1,3 +1,4 @@
+import { formatResumeDate } from '../../resume-dates.ts';
 import { useResume } from '../../providers/use-resume.ts';
 import { Fragment } from 'react';
 
@@ -19,8 +20,8 @@ export const ResumeEducation = () => {
                 {edu.institutionName} — {edu.location}
               </p>
               <p>
-                {edu.startDate.toLocaleDateString()} –{' '}
-                {edu.endDate?.toLocaleDateString() ?? 'Present'}
+                {formatResumeDate(edu.startDate)} –{' '}
+                {edu.endDate ? formatResumeDate(edu.endDate) : 'Present'}
               </p>
               {edu.description && <p>{edu.description}</p>}
               {edu.link && (
