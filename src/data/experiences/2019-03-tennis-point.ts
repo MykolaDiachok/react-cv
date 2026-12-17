@@ -2,17 +2,17 @@ import type { Experience } from '../../models/experience.ts';
 
 export const TennisPoint: Experience = {
   id: 'tennis-point',
-  jobTitle: '.Net Team Lead',
+  jobTitle: '.NET Team Lead',
   companyName: 'Tennis Point',
   companyNameLocal: 'Tennis Point',
   companyDescription:
     'Tennis Point is a leading provider of tennis equipment and services in Europe.',
-  location: 'Kiev, Ukraine',
+  location: 'Kyiv, Ukraine',
   startDate: new Date('2019-03-01'),
   endDate: new Date('2020-02-01'),
   link: 'https://tennispoint.com/',
   shotDescription: `
-  I led the creation of a new development team in Kyiv to support the main German office. My responsibilities included optimizing the development system and migrating both development processes and CI/CD pipelines to Azure. I was involved in supporting internal projects, developing new systems, and integrating with external clients. I served as the Team Lead, establishing and building a new, large team in Kyiv composed of full-stack developers, QA engineers, and DevOps specialists.`,
+  I built and led a Kyiv team of developers, QA engineers and DevOps specialists supporting the German headquarters. I led the migration of development and CI/CD pipelines to Azure and worked on enterprise integrations.`,
   keyFeatures: [
     'Established and managed a new team in Kyiv to support the German headquarters',
     'Optimized development workflows and processes',
@@ -46,7 +46,7 @@ export const TennisPoint: Experience = {
       id: 'devops-migration',
       name: 'Perforce → Azure DevOps Migration & Delivery Process Optimization',
       description: `Led the migration of the engineering toolchain from Perforce to Azure DevOps to improve delivery speed, traceability, and collaboration between development and QA. I designed the target workflow (Git repos, branching strategy, PR policies, and release process), rebuilt CI/CD pipelines, and introduced standardized quality gates (build validation, automated tests, and code review checks). As a result, the team reduced manual release activities, improved change visibility across environments, and accelerated feedback loops for QA through repeatable deployments and consistent build artifacts.`,
-      role: '.Net Team Lead',
+      role: '.NET Team Lead',
     },
     {
       id: 'sap-s4hana-integration',
@@ -54,37 +54,37 @@ export const TennisPoint: Experience = {
       description: `Worked closely with the ERP team to implement and integrate SAP S/4HANA (SAP HANA-based ERP) into the company’s ecosystem. I extended and improved custom modules on the application side and delivered integration components to synchronize critical business data and processes between ERP and internal services.
 
 Key contributions included defining integration contracts with stakeholders (data mapping and validation rules), implementing reliable data exchange flows (including error handling and retries), and supporting end-to-end delivery together with QA (integration testing, regression testing, and production cutover support). This improved system interoperability, reduced manual operations, and increased transparency of business transactions across teams.`,
-      role: '.Net Team Lead',
-      skills: ['.net', 'c#', 'core', 'sql', 'integration', 'SAP'],
+      role: '.NET Team Lead',
+      skills: ['.NET', 'C#', '.NET Core', 'SQL', 'integration', 'SAP'],
     },
     {
       id: 'warehouse-automation',
       name: 'Warehouse Automation (Robots & Conveyor Control)',
       description: `Enhanced and extended an automated warehouse system used to coordinate picking/packing flows. I improved core modules responsible for warehouse operations, stability, and throughput, and helped implement monitoring and control for warehouse robots and conveyor lines to ensure reliable execution of workflows and fast incident response.`,
-      role: '.Net Team Lead',
-      skills: ['.net', 'c#', 'core', 'sql'],
+      role: '.NET Team Lead',
+      skills: ['.NET', 'C#', '.NET Core', 'SQL'],
     },
     {
       id: 'kyiv-team-build',
       name: 'Kyiv Team Build-Up (Developers & QA)',
       description: `Built the Kyiv delivery team to support the German headquarters. I defined the team structure and roles, participated in recruitment and interviewing for both developers and QA engineers, and established onboarding and ways of working (engineering standards, code review culture, and QA collaboration). This enabled predictable delivery capacity locally and improved communication and delivery flow between Kyiv and the main office.`,
-      role: '.Net Team Lead',
+      role: '.NET Team Lead',
       skills: ['leadership', 'hiring', 'mentoring', 'process'],
     },
     {
       id: 'accounting-data-exchange',
       name: 'Accounting Subsystems Data Exchange & Website Integrations',
       description: `Implemented and supported data exchange between accounting subsystems and multiple e-commerce websites. I designed and maintained integration flows (data mapping, validation, and reconciliation) and coordinated changes with the teams responsible for each site to ensure consistent contracts, reliable releases, and minimal downtime during updates.`,
-      role: '.Net Team Lead',
-      skills: ['integration', 'api', 'sql', '.net'],
+      role: '.NET Team Lead',
+      skills: ['integration', 'API', 'SQL', '.NET'],
     },
     {
       id: 'ecommerce-crawler',
       name: 'E-commerce Crawler & Data Quality Reporting',
       description: `Developed a crawler to parse e-commerce websites and generate actionable data-quality reports. The solution collected and validated product availability, price accuracy, and content completeness (titles, descriptions, images, attributes), then produced consolidated reports to highlight discrepancies and missing information for business and content teams.`,
-      role: '.Net Team Lead',
-      skills: ['net', 'c#', 'core', 'sql', 'integration'],
+      role: '.NET Team Lead',
+      skills: ['.NET', 'C#', '.NET Core', 'SQL', 'integration'],
     },
   ],
-  skills: ['.net', 'c#', 'core', 'api', 'azure-devops', 'ci/cd', 'sql', 'SAP'],
+  skills: ['.NET', 'C#', '.NET Core', 'API', 'Azure DevOps', 'CI/CD', 'SQL', 'SAP'],
 };

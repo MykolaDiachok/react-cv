@@ -2,7 +2,7 @@ import type { Experience } from '../../models/experience.ts';
 
 export const ForteGroup: Experience = {
   id: 'forte-group',
-  jobTitle: 'Senior .Net Developer',
+  jobTitle: 'Senior .NET Developer',
   companyName: 'Forte Group',
   location: 'Kyiv, Ukraine',
   link: 'https://fortegrp.com/',
@@ -31,7 +31,7 @@ export const ForteGroup: Experience = {
 
 I also helped strengthen the delivery process by migrating CI/CD from TFS to Azure DevOps, introducing build validation and automated testing practices to improve release confidence and reduce manual effort.`,
       role: 'Senior .NET Developer',
-      skills: ['net', 'c#', 'core', 'api', 'azure-devops', 'ci/cd', 'sql'],
+      skills: ['.NET', 'C#', '.NET Core', 'API', 'Azure DevOps', 'CI/CD', 'SQL'],
     },
     {
       id: 'sharepoint-high-load',
@@ -40,8 +40,8 @@ I also helped strengthen the delivery process by migrating CI/CD from TFS to Azu
 
 In close collaboration with the team, I contributed to hardening security and ensuring predictable behavior of reporting-related features in production environments.`,
       role: 'Senior .NET Developer',
-      skills: ['sharepoint', 'net', 'c#', 'sql'],
+      skills: ['SharePoint', '.NET', 'C#', 'SQL'],
     },
   ],
-  skills: ['net', 'c#', 'core', 'api', 'azure-devops', 'ci/cd', 'sql', 'sharepoint', 'word'],
+  skills: ['.NET', 'C#', '.NET Core', 'API', 'Azure DevOps', 'CI/CD', 'SQL', 'SharePoint', 'Word'],
 };

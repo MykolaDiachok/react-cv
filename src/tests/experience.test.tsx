@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { expect, it, vi } from 'vitest';
 import { ResumeExperience } from '../components/blocks/resume-experiences.tsx';
@@ -23,6 +23,20 @@ vi.mock('../providers/use-resume.ts', () => ({
 }));
 
 const button = (name: string) => screen.getByRole('button', { name });
+
+it('refreshes an ongoing role when the build date is stale and the tab regains focus', () => {
+  vi.useFakeTimers();
+  try {
+    vi.setSystemTime(new Date('2026-12-17T12:00:00Z'));
+    render(<ResumeExperience builtOn="2021-08-01" />);
+    expect(screen.getByText(/5 years 4 months/)).toBeVisible();
+    vi.setSystemTime(new Date('2027-01-01T00:01:00Z'));
+    fireEvent.focus(document.defaultView!);
+    expect(screen.getByText(/5 years 5 months/)).toBeVisible();
+  } finally {
+    vi.useRealTimers();
+  }
+});
 
 it('combines skills from the role and projects without duplicates or blanks', () => {
   render(<ResumeExperience />);

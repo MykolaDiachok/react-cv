@@ -1,86 +1,113 @@
 import { createRequire } from 'node:module';
+import path from 'node:path';
+import type { APIRoute } from 'astro';
 import pdfMake from 'pdfmake';
 import type { Content, TDocumentDefinitions } from 'pdfmake/interfaces';
 import { cvEn as cv } from '../data/cv-en.ts';
-import { formatResumeDate } from '../resume-dates.ts';
+import { formatPeriod } from '../resume-dates.ts';
 
-pdfMake.addFonts(createRequire(import.meta.url)('pdfmake/fonts/Roboto.js'));
+const fonts: { Roboto: Record<'normal' | 'bold' | 'italics' | 'bolditalics', string> } =
+  createRequire(import.meta.url)('pdfmake/fonts/Roboto.js');
+const fontPaths = new Set(Object.values(fonts.Roboto).map((file) => path.resolve(file)));
+pdfMake.setLocalAccessPolicy((file) => fontPaths.has(path.resolve(file)));
+pdfMake.setUrlAccessPolicy(() => false);
+pdfMake.addFonts(fonts);
 
 export function getStaticPaths() {
   return ['resume', 'mykola diachok'].map((resume) => ({ params: { resume } }));
 }
 
 const teal = '#0f766e';
-const muted = '#475569';
-const website = 'https://mykoladiachok.github.io/react-cv/';
-const period = (start: Date, end?: Date) =>
-  formatResumeDate(start) + ' – ' + (end ? formatResumeDate(end) : 'Present');
+const muted = '#334155';
 
 function section(text: string): Content {
-  return { text, fontSize: 13, bold: true, color: teal, margin: [0, 15, 0, 5] };
+  return { text, fontSize: 13, bold: true, color: teal, margin: [0, 10, 0, 4] };
 }
 
-function roles(offset: number, limit?: number): Content[] {
-  return cv.experiences.slice(offset, limit).map((role, index): Content => ({
+function roles(offset: number, end?: number): Content[] {
+  return cv.experiences.slice(offset, end).map((role, index): Content => ({
     unbreakable: true,
-    margin: [0, 6, 0, 5],
+    margin: [0, 4, 0, 5],
     stack: [
       {
-        columns: [
-          { text: role.jobTitle + '  /  ' + role.companyName, bold: true, fontSize: 11 },
-          { text: period(role.startDate, role.endDate), width: 'auto', color: muted },
+        text: [
+          { text: role.jobTitle + ' | ' + role.companyName, bold: true },
+          '   ·   ' + formatPeriod(role.startDate, role.endDate),
         ],
-        columnGap: 10,
       },
+      ...(role.careerNote ? [{ text: role.careerNote, color: muted }] : []),
       ...(offset + index < 6
-        ? [{ text: role.shotDescription.trim().replaceAll('**', ''), color: muted }]
+        ? [
+            {
+              text: role.shotDescription.trim().replaceAll('**', '').replaceAll('`', ''),
+              color: muted,
+            },
+          ]
         : []),
     ],
   }));
 }
 
-function documentDefinition(): TDocumentDefinitions {
+function documentDefinition(website: string): TDocumentDefinitions {
   return {
     info: { title: cv.name + ' — ' + cv.title, author: cv.name },
     pageSize: 'A4',
-    pageMargins: [42, 38, 42, 48],
-    defaultStyle: { fontSize: 11, lineHeight: 1.23, color: '#0f172a' },
+    pageMargins: [40, 35, 40, 38],
+    defaultStyle: { fontSize: 10.5, lineHeight: 1.16, color: '#0f172a' },
     footer: (page, count) => ({
-      columns: [
-        { text: cv.name, link: website },
-        { text: page + ' / ' + count, alignment: 'right' },
-      ],
-      margin: [42, 12, 42, 0],
+      text: cv.name + '   ·   ' + page + ' / ' + count,
+      alignment: 'center',
       fontSize: 9,
       color: muted,
     }),
     content: [
-      { text: cv.name, fontSize: 26, bold: true },
-      { text: cv.title, fontSize: 15, color: teal, margin: [0, 0, 0, 7] },
+      { text: cv.name, fontSize: 23, bold: true },
+      { text: cv.title, fontSize: 15, color: teal, margin: [0, 0, 0, 4] },
       {
         fontSize: 10,
         text: [
           { text: cv.email, link: 'mailto:' + cv.email },
           ...(cv.phone
-            ? [{ text: ' '.repeat(5) + cv.phone, link: 'tel:' + cv.phone.replaceAll(' ', '') }]
+            ? [{ text: '   ·   ' + cv.phone, link: 'tel:' + cv.phone.replaceAll(' ', '') }]
             : []),
-          { text: '     Online CV', link: website, color: teal },
-          { text: '     Projects', link: website + 'projects/', color: teal },
-          {
-            text: '     LinkedIn',
-            link: 'https://www.linkedin.com/in/mykola-d-5999b913',
-            color: teal,
-          },
-          { text: '     GitHub', link: 'https://github.com/MykolaDiachok', color: teal },
+          { text: '    Online CV', link: website, color: teal },
+          { text: '    Projects', link: website + 'projects/', color: teal },
+          { text: '    LinkedIn', link: cv.profiles.linkedIn, color: teal },
+          { text: '    GitHub', link: cv.profiles.github, color: teal },
         ],
       },
-      { text: cv.summary ?? '', margin: [0, 14, 0, 0] },
-      section('Core skills'),
-      { text: cv.skills.map(({ name }) => (name === '.net' ? '.NET' : name)).join('   ·   ') },
-      section('Experience'),
-      ...roles(0, 4),
-      { text: 'Earlier experience', pageBreak: 'before', fontSize: 15, bold: true, color: teal },
-      ...roles(4),
+      { text: [cv.location, cv.workAuthorization].filter(Boolean).join('   ·   '), color: muted },
+      section('Professional Summary'),
+      { text: cv.summary ?? '' },
+      section('Technical Skills'),
+      { text: cv.specialization.join(' · '), bold: true },
+      {
+        text: cv.skills
+          .map((skill) => skill.name)
+          .filter((name) => !cv.specialization.includes(name))
+          .join(' · '),
+      },
+      section('Professional Experience'),
+      ...roles(0, 2),
+      section('AI Engineering & Automation'),
+      { text: 'Current work at ' + cv.ai.employer, color: muted },
+      ...cv.ai.projects.map((project): Content => ({
+        unbreakable: true,
+        margin: [0, 6, 0, 0],
+        stack: [
+          { text: [{ text: project.name, bold: true }, '   ·   ' + project.maturity] },
+          { text: project.description, color: muted },
+          { text: project.skills.join(' · '), fontSize: 9.5, color: teal },
+        ],
+      })),
+      {
+        text: 'Professional Experience (continued)',
+        pageBreak: 'before',
+        fontSize: 13,
+        bold: true,
+        color: teal,
+      },
+      ...roles(2),
       section('Education'),
       ...(cv.educations ?? []).map((education): Content => ({
         stack: [
@@ -89,7 +116,7 @@ function documentDefinition(): TDocumentDefinitions {
             text:
               education.institutionName +
               '   ·   ' +
-              period(education.startDate, education.endDate),
+              formatPeriod(education.startDate, education.endDate),
             color: muted,
           },
         ],
@@ -106,7 +133,10 @@ function documentDefinition(): TDocumentDefinitions {
     ],
   };
 }
-export async function GET() {
-  const buffer = await pdfMake.createPdf(documentDefinition()).getBuffer();
+
+export const GET: APIRoute = async ({ site }) => {
+  const website = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), site).href;
+  const buffer = await pdfMake.createPdf(documentDefinition(website)).getBuffer();
+  if (buffer.length > 2_500_000) throw new Error('Resume PDF exceeds 2.5 MB');
   return new Response(new Uint8Array(buffer), { headers: { 'Content-Type': 'application/pdf' } });
-}
+};

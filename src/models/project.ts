@@ -4,6 +4,7 @@ export interface Project {
   description: string;
   startDate?: Date;
   endDate?: Date;
+  maturity?: 'Production' | 'Prototype' | 'In development';
   role?: string;
   link?: string;
   teamSize?: number;
@@ -12,3 +13,5 @@ export interface Project {
   impact?: string;
   skills?: string[];
 }
+
+export type AiProject = Project & Required<Pick<Project, 'maturity' | 'skills'>>;

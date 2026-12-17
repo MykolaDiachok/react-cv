@@ -3,6 +3,7 @@ import type { Experience } from '../../models/experience.ts';
 export const Digma: Experience = {
   id: 'digma',
   jobTitle: 'CIO',
+  careerNote: 'I continued project work for Digma while employed at Agromars.',
   companyName: 'Digma',
   companyNameLocal: 'Дігма',
   companyDescription: 'Digma is a leading provider of food and beverage products.',

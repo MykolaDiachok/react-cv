@@ -1,5 +1,5 @@
 import type { Cv } from '../models/cv.ts';
-import { Intellias } from './experiences/2021-08-intellias.ts';
+import { aiProjects, Intellias } from './experiences/2021-08-intellias.ts';
 import { DevPro } from './experiences/2021-03-dev-pro.ts';
 import { ForteGroup } from './experiences/2020-03-forte-group.ts';
 import { TennisPoint } from './experiences/2019-03-tennis-point.ts';
@@ -15,16 +15,31 @@ import { poligraphIzdat } from './experiences/1995-11-poligraph-izdat.ts';
 export const cvEn: Cv = {
   id: 'cv-en',
   name: 'Mykola Diachok',
-  title: 'Senior Full Stack Engineer',
+  title: 'Senior Software Engineer | Solution Architect',
+  profiles: {
+    linkedIn: 'https://www.linkedin.com/in/mykola-d-5999b913',
+    github: 'https://github.com/MykolaDiachok',
+  },
+  location: 'Zagreb, Croatia',
+  workAuthorization: 'Authorized to work in Croatia',
+  specialization: [
+    '.NET',
+    'React',
+    'TypeScript',
+    'Azure',
+    'AI Integration',
+    'MCP Development',
+    'Enterprise Modernization',
+  ],
+  ai: {
+    employer: Intellias.companyName,
+    projects: aiProjects,
+  },
   summary:
-    'I have over 20 years of experience building enterprise software. I modernize legacy systems and deliver cloud applications with .NET, React, Angular and Azure.',
+    'Former CIO and engineering leader, now focused on hands-on software engineering, enterprise modernization, and AI integration. I have 20+ years of experience with .NET, React, TypeScript, Microsoft Azure, MongoDB and SQL Server, and build AI integrations and MCP tools.',
   email: 'm.diachok@icloud.com',
   phone: '+385 91 607 7610',
-  description: `- Deep expertise in **.NET (C#, ASP.NET Core, Web API)**, **Angular**, and **React**
-- Strong experience with **Azure DevOps**, **CI/CD pipelines**, and **cloud platforms** (Azure, AWS, GCP)
-- Proven ability to modernize **legacy Win32 systems** into responsive web applications
-- Hands-on knowledge of **MongoDB**, **SQL Server**, **Cosmos DB**, and **Elasticsearch**
-- Familiar with **Microservices**, **SOA**, and **distributed architecture**
+  description: `I modernize Win32 systems and work with microservices, SOA and distributed architectures.
 
 ### Career highlights
 
@@ -35,7 +50,6 @@ export const cvEn: Cv = {
 
 ### Professional profile
 
-- Authorized to work in the **EU**
 - Strong in **critical thinking**, **problem solving**, and **team leadership**
 - Passionate about clean architecture, **code refactoring**, and performance tuning`,
   experiences: [
@@ -53,7 +67,7 @@ export const cvEn: Cv = {
     poligraphIzdat,
   ],
   skills: [
-    { id: 'net', name: '.net', level: 'expert', yearsOfExperience: 20 },
+    { id: 'net', name: '.NET', level: 'expert', yearsOfExperience: 20 },
     { id: 'c#', name: 'C#', level: 'expert', yearsOfExperience: 20 },
     { id: 'core', name: 'ASP.NET Core', level: 'expert', yearsOfExperience: 10 },
     { id: 'api', name: 'Web API', level: 'expert', yearsOfExperience: 10 },
@@ -63,7 +77,7 @@ export const cvEn: Cv = {
     { id: 'ci/cd', name: 'CI/CD', level: 'advanced', yearsOfExperience: 5 },
     {
       id: 'cloud',
-      name: 'Cloud Platforms (Azure, AWS, GCP)',
+      name: 'Cloud platforms (Microsoft Azure, AWS, GCP)',
       level: 'advanced',
       yearsOfExperience: 5,
     },
@@ -92,13 +106,12 @@ export const cvEn: Cv = {
     {
       id: 'KISM',
       institutionName: 'Kropyvnytskyi National Technical University',
-      degree: 'Master of Science in Computer Science',
+      degree: 'Master’s degree in Computer Science',
       startDate: new Date('1999-09-01'),
       endDate: new Date('2001-06-30'),
       location: 'Kropyvnytskyi, Ukraine',
-      fieldOfStudy: 'FAEP Specialist’s',
-      description:
-        'Specialist in Computer Science, specializing in software development and systems engineering.',
+      fieldOfStudy: 'Computer Science',
+      description: 'Software development and systems engineering.',
       link: 'https://kntu.kr.ua/en',
     },
     {
@@ -191,7 +204,7 @@ export const cvEn: Cv = {
       skills: [
         'ASP.NET',
         'C#',
-        'MS SQL Server',
+        'SQL Server',
         'Active Directory (AD)',
         'Device integration',
         'Card printer SDKs',
@@ -219,7 +232,7 @@ export const cvEn: Cv = {
         'Sensors',
         'Networking',
         'Rapid prototyping',
-        'python',
+        'Python',
       ],
       achievements: [
         'Prototyped and tuned driving behavior to keep movement smooth and predictable for kids (acceleration, turning radius, and stop behavior).',
@@ -246,8 +259,8 @@ export const cvEn: Cv = {
         'C',
         'C++',
         'Java',
-        'Javascript',
-        'python',
+        'JavaScript',
+        'Python',
       ],
       achievements: [
         'Implemented end-to-end device control for lighting and climate (heating, floor heating, AC) through a single automation hub.',

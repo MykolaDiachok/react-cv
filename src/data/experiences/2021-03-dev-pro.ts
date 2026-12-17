@@ -12,7 +12,7 @@ export const DevPro: Experience = {
   endDate: new Date('2021-08-01'),
   link: 'https://dev.pro/',
   shotDescription: `
-  My main responsibilities were to develop the design of applications, provide regular support/guidance to project teams, issue resolution, and execution. The legacy system is one of the leaders in the US and Canada for the restaurant business which includes many subsystems for different areas of the business
+  I analyzed the existing architecture of a restaurant management system used in the US and Canada, designed the target architecture and guided teams through legacy maintenance and modernization.
   `,
   keyFeatures: [
     'Analyzed current state architecture and designed future state architecture also analyzed current projects portfolio and provided recommended actions for the in-flight and future planned projects as part of the transformation program planning.',
@@ -24,21 +24,21 @@ export const DevPro: Experience = {
     'Performed Code Review and refactoring and addressing performance and security issues.',
     'Implemented documents for solution architectures',
   ],
-  skills: ['.net', 'c#', 'core', 'api', 'angular', 'azure-devops', 'ci/cd', 'vb', 'sql'],
+  skills: ['.NET', 'C#', '.NET Core', 'API', 'Angular', 'Azure DevOps', 'CI/CD', 'VB', 'SQL'],
   projects: [
     {
       id: 'support-visual-basic',
       name: 'Legacy Enterprise System Support (VB / .NET)',
       description: `Long-running, mission-critical enterprise system used by restaurant chains across the US and Canada. The platform consisted of multiple tightly coupled subsystems covering operations, billing, reporting, integrations, and back-office workflows, with high availability and performance requirements.`,
       role: 'Full Stack Developer',
-      skills: ['.net', 'vb', 'tfs', 'sql'],
+      skills: ['.NET', 'VB', 'TFS', 'SQL'],
     },
     {
       id: 'migration-to-modern-platform',
       name: 'Legacy-to-Modern Platform Transformation (API / Angular)',
       description: `Strategic transformation program to migrate a monolithic legacy platform to a modern, service-oriented architecture with a web-based frontend, while continuing to support existing customers and live operations.`,
       role: 'Full Stack Developer',
-      skills: ['.net', 'c#', 'core', 'api', 'angular', 'azure-devops', 'ci/cd'],
+      skills: ['.NET', 'C#', '.NET Core', 'API', 'Angular', 'Azure DevOps', 'CI/CD'],
     },
   ],
 };

@@ -10,6 +10,6 @@ export default defineConfig({
   build: {
     assets: '_astro',
   },
-  integrations: [react(), sitemap()],
+  integrations: [react(), sitemap({ filter: (page) => !page.endsWith('/resume-print/') })],
   vite: { plugins: [tailwind()] },
 });

@@ -4,6 +4,8 @@ import { ResumeHeader } from '../components/blocks/resume-header.tsx';
 import { ResumeProvider } from '../providers/resume-provider.tsx';
 
 const mockResume = {
+  specialization: ['React'],
+  profiles: { linkedIn: 'https://www.linkedin.com/', github: 'https://github.com/' },
   name: 'John Doe',
   title: 'Senior Engineer',
   location: 'Kyiv, Ukraine',

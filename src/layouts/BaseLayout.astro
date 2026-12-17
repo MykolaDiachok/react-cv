@@ -1,44 +1,37 @@
 ---
 import '../index.css';
+import { cvEn as cv } from '../data/cv-en.ts';
 
 export type Props = {
-  title?: string;
+  section?: string;
   description?: string;
 };
 
-const {
-  title = 'Mykola Diachok - Senior Full Stack Developer | CV & Portfolio',
-  description =
-    'The portfolio and resume of Mykola Diachok, a Senior Full Stack Developer with expertise in React, Angular, .NET, and building scalable web applications.',
-} = Astro.props;
-
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();
-const ogImage = new URL('/react-cv/preview.png', Astro.site).toString();
-
+const { section, description = cv.summary } = Astro.props;
+const title = [section, cv.name, cv.title].filter(Boolean).join(' — ');
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const homepage = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site);
+const ogImage = new URL('preview.png', homepage).href;
+const skills = [...new Set([
+  ...cv.specialization,
+  ...cv.skills.map((skill) => skill.name),
+  ...cv.ai.projects.flatMap((project) => project.skills ?? []),
+])];
 const personJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Mykola Diachok',
-  jobTitle: 'Senior Full Stack Developer',
-  url: new URL('/react-cv/', Astro.site).toString(),
+  name: cv.name,
+  jobTitle: cv.title,
+  url: homepage.href,
   image: ogImage,
-  description:
-    'Experienced Senior Full Stack Developer with a demonstrated history of working in the computer software industry. Skilled in .NET, C#, Angular, React, and cloud technologies.',
-  knowsAbout: [
-    'React',
-    'Angular',
-    '.NET',
-    'TypeScript',
-    'JavaScript',
-    'Azure',
-    'CI/CD',
-    'Agile Methodologies',
-  ],
-  worksFor: {
-    '@type': 'Organization',
-    name: 'Development of IT Systems',
-  },
-  sameAs: ['https://www.linkedin.com/in/mykola-d-5999b913', 'https://github.com/MykolaDiachok'],
+  homeLocation: { '@type': 'Place', name: cv.location },
+  description: cv.summary,
+  knowsAbout: skills,
+  knowsLanguage: cv.languages?.map((language) => language.name),
+  worksFor: cv.experiences
+    .filter((role) => !role.endDate)
+    .map((role) => ({ '@type': 'Organization', name: role.companyName })),
+  sameAs: Object.values(cv.profiles),
 };
 ---
 <!doctype html>
@@ -51,14 +44,14 @@ const personJsonLd = {
     <meta name="description" content={description} />
     <meta
       name="keywords"
-      content="senior full stack developer, react developer, .net developer, typescript, javascript, resume, cv, portfolio, Mykola Diachok"
+      content={[cv.name, cv.title, ...skills, 'resume', 'CV', 'portfolio'].join(', ')}
     />
-    <meta name="author" content="Mykola Diachok" />
+    <meta name="author" content={cv.name} />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="theme-color" content="#0f172a" />
     <link rel="canonical" href={canonicalUrl} />
 
-    <link rel="icon" type="image/svg+xml" href="/react-cv/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={new URL('favicon.svg',homepage).pathname} />
 
     <!-- Google Analytics (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-EPWPJXBF46"></script>
@@ -75,7 +68,7 @@ const personJsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:site_name" content="Mykola Diachok — CV" />
+    <meta property="og:site_name" content={cv.name + ' — CV'} />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
@@ -85,7 +78,7 @@ const personJsonLd = {
     <meta property="twitter:description" content={description} />
     <meta property="twitter:image" content={ogImage} />
 
-    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)}></script>
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd).replaceAll('<', '\\u003c')}></script>
   </head>
   <body>
     <slot />

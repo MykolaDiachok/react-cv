@@ -3,6 +3,7 @@ import type { Project } from './project.ts';
 export interface Experience {
   id: string; // Unique identifier for the experience
   jobTitle: string;
+  careerNote?: string;
   companyName: string;
   companyNameLocal?: string;
   companyDescription?: string;

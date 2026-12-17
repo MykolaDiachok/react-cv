@@ -5,6 +5,9 @@ const formatter = new Intl.DateTimeFormat('en-US', {
 });
 export const formatResumeDate = (date: Date) => formatter.format(date);
 
+export const formatPeriod = (start: Date, end?: Date) =>
+  formatResumeDate(start) + ' – ' + (end ? formatResumeDate(end) : 'Present');
+
 export const calculateDuration = (startDateString: Date, endDateString?: Date | null): string => {
   const startDate = new Date(startDateString);
   const endDate = endDateString ? new Date(endDateString) : new Date();
