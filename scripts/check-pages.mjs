@@ -23,6 +23,18 @@ test('featured projects render their summaries in static HTML', async () => {
     const card = [...section.querySelectorAll('li')].find((item) =>
       item.querySelector('button')?.textContent.includes(project.name),
     );
+    assert.ok(card, 'Missing featured project card: ' + project.name);
+    const button = card.querySelector('button');
+    assert.equal(button.getAttribute('aria-expanded'), 'false');
+    const details = document.getElementById(button.getAttribute('aria-controls'));
+    assert.ok(
+      details?.hidden && card.contains(details),
+      'Missing collapsed panel: ' + project.name,
+    );
+    assert.ok(
+      !details.contains(card.querySelector('dl')),
+      'The project summary should stay visible',
+    );
     assert.deepEqual(
       [...card.querySelectorAll('dd')].map((item) => item.textContent),
       [project.caseStudy.problem, project.description, project.caseStudy.outcome],
@@ -101,6 +113,7 @@ test('the download button and both public CV URLs serve generated PDFs', async (
           role.jobTitle,
           role.companyName,
           formatPeriod(role.startDate, role.endDate),
+          ...(role.careerNote ? [role.careerNote] : []),
           ...(index < 6
             ? [role.shotDescription.trim().replaceAll('**', '').replaceAll('`', '')]
             : []),

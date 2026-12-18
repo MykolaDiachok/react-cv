@@ -2,8 +2,9 @@ import type { Experience } from '../../models/experience.ts';
 
 export const Digma: Experience = {
   id: 'digma',
-  jobTitle: 'Head of Software Development to Chief Information Officer (CIO)',
-  careerNote: 'I continued project work for Digma while employed at Agromars.',
+  jobTitle: 'Chief Information Officer (CIO)',
+  careerNote:
+    'I joined Digma as a software developer, became Head of Software Development, and was promoted to CIO within the first few months. I continued project work for Digma while employed at Agromars.',
   companyName: 'Digma',
   companyNameLocal: 'Дігма',
   companyDescription:
@@ -14,9 +15,6 @@ export const Digma: Experience = {
   endDate: new Date('2011-10-01'),
 
   shotDescription: `
-    Joined Digma as a software developer, progressed to Head of
-    Software Development, and was promoted to Chief Information
-    Officer (CIO) within the first few months.
     Led a multidisciplinary IT department of 20 professionals,
     combining hands-on software engineering, enterprise architecture,
     business process automation, business intelligence,
