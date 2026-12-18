@@ -17,14 +17,14 @@ const ContractPageBody: React.FC = () => {
   const { name, title, location, email, phone } = resume;
 
   const aboutMeMarkdown = `### About me
-I’m a reliable, accountable engineer who cares about outcomes—not just shipping code. I enjoy listening first, understanding the business context, and then turning that understanding into practical, maintainable solutions.
+Before I start coding, I talk to the people who will use the software and ask what's getting in their way. That helps me build something that solves their problem and is easy for the team to maintain.
 
 I’m at my best when I can help a team improve the way they deliver value: simplifying workflows, removing bottlenecks, automating repetitive steps, and keeping quality high.
 
 ### How I work
 - I listen carefully, ask clarifying questions, and help stakeholders turn ideas into actionable requirements.
-- I translate “we need it to work” into a clear delivery plan: MVP → iterations → stabilization.
-- I communicate transparently: progress, risks, trade-offs, and expectations—no surprises.
+- I start with the smallest version that solves the problem, then improve it with feedback.
+- I share progress regularly and raise risks early so the team has time to adjust.
 
 ### What I like improving
 - **Business processes:** simplification, automation, less manual work.

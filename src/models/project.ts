@@ -5,6 +5,7 @@ export interface Project {
   startDate?: Date;
   endDate?: Date;
   maturity?: 'Production' | 'Prototype' | 'In development';
+  caseStudy?: { problem: string; outcome: string };
   role?: string;
   link?: string;
   teamSize?: number;

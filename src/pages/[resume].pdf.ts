@@ -50,7 +50,7 @@ function roles(offset: number, end?: number): Content[] {
 
 function documentDefinition(website: string): TDocumentDefinitions {
   return {
-    info: { title: cv.name + ' — ' + cv.title, author: cv.name },
+    info: { title: cv.name + ' | ' + cv.title, author: cv.name },
     pageSize: 'A4',
     pageMargins: [40, 35, 40, 38],
     defaultStyle: { fontSize: 10.5, lineHeight: 1.16, color: '#0f172a' },

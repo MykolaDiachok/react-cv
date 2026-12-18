@@ -1,4 +1,4 @@
-import React, { Fragment, useMemo, useState } from 'react';
+import React, { Fragment, useId, useMemo, useState } from 'react';
 import { MarkdownRenderer } from '../shared/markdown-renderer.tsx';
 import type { Project } from '../../models/project.ts';
 
@@ -17,6 +17,7 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
   highlightedSkills = [],
   showDetails = false,
 }) => {
+  const projectListId = useId();
   const [expandedByUser, setExpandedByUser] = useState<Set<number>>(new Set());
   const [manuallyCollapsed, setManuallyCollapsed] = useState<Set<number>>(new Set());
 
@@ -88,6 +89,7 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
                 normalizedProjectRole.length > 0 &&
                 normalizedProjectRole !== normalizedExperienceRole;
               const doesMatchHighlightedSkill = highlightedIndices.has(index);
+              const detailsId = `${projectListId}-details-${index}`;
 
               return (
                 <li
@@ -99,6 +101,7 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
                   <button
                     type="button"
                     aria-expanded={isExpanded}
+                    aria-controls={detailsId}
                     onClick={() => toggleDescription(index)}
                     className={`btn-link flex items-center justify-between gap-3 w-full bg-transparent border-none text-left ${
                       doesMatchHighlightedSkill ? 'text-teal-300' : ''
@@ -126,21 +129,47 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
                         </Fragment>
                       )}
                     </div>
-                    <span aria-hidden="true" className="text-xl">
-                      {isExpanded ? '−' : '+'}
+                    <span className="flex shrink-0 items-center gap-2">
+                      {showDetails && project.caseStudy && (
+                        <span className="text-xs">
+                          {isExpanded ? 'Hide details' : 'Show details'}
+                        </span>
+                      )}
+                      <span aria-hidden="true" className="text-xl">
+                        {isExpanded ? '−' : '+'}
+                      </span>
                     </span>
                   </button>
 
-                  <div hidden={!isExpanded} className="mt-3">
-                    <div
-                      className={`rounded-xl border border-slate-800 bg-slate-950/60 p-4 ${
-                        doesMatchHighlightedSkill ? 'shadow-inner shadow-teal-500/10' : ''
-                      }`}
-                    >
-                      <div className="prose prose-sm prose-invert prose-slate max-w-none">
-                        <MarkdownRenderer content={project.description} />
+                  {showDetails && project.caseStudy && (
+                    <dl className="mt-3 space-y-2 text-sm leading-6 text-slate-300">
+                      <div>
+                        <dt className="inline font-semibold text-slate-100">Problem </dt>
+                        <dd className="inline">{project.caseStudy.problem}</dd>
                       </div>
-                    </div>
+                      <div>
+                        <dt className="inline font-semibold text-slate-100">Solution </dt>
+                        <dd className="inline">{project.description}</dd>
+                      </div>
+                      <div>
+                        <dt className="inline font-semibold text-slate-100">Outcome </dt>
+                        <dd className="inline">{project.caseStudy.outcome}</dd>
+                      </div>
+                    </dl>
+                  )}
+
+                  <div id={detailsId} hidden={!isExpanded} className="mt-3">
+                    {!(showDetails && project.caseStudy) && (
+                      <div
+                        className={`rounded-xl border border-slate-800 bg-slate-950/60 p-4 ${
+                          doesMatchHighlightedSkill ? 'shadow-inner shadow-teal-500/10' : ''
+                        }`}
+                      >
+                        <div className="prose prose-sm prose-invert prose-slate max-w-none">
+                          <MarkdownRenderer content={project.description} />
+                        </div>
+                      </div>
+                    )}
 
                     {showDetails && (
                       <div className="mt-4 space-y-4">

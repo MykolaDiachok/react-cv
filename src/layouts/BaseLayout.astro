@@ -8,7 +8,7 @@ export type Props = {
 };
 
 const { section, description = cv.summary } = Astro.props;
-const title = [section, cv.name, cv.title].filter(Boolean).join(' — ');
+const title = [section, cv.name, cv.title].filter(Boolean).join(' | ');
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const homepage = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site);
 const ogImage = new URL('preview.png', homepage).href;
@@ -68,7 +68,7 @@ const personJsonLd = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:site_name" content={cv.name + ' — CV'} />
+    <meta property="og:site_name" content={cv.name + ' | CV'} />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
