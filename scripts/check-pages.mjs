@@ -12,6 +12,100 @@ const pages = [
   ['contracts/index.html', 'Contracts', '/react-cv/contracts'],
 ];
 
+test('resume.json exposes the public profile with stable IDs and ISO dates', async () => {
+  const profile = JSON.parse(await readFile('dist/resume.json', 'utf8'));
+  const select = (record, keys) =>
+    Object.fromEntries(
+      keys
+        .split(' ')
+        .filter((key) => record[key] !== undefined)
+        .map((key) => [key, record[key]]),
+    );
+  const date = (value) => value?.toISOString().slice(0, 10);
+  const projectFields = 'id name description role maturity skills startDate endDate';
+  const projectIds = new Set();
+  const assertProject = (project, source, portfolio = false) => {
+    const expected = {
+      ...select(
+        source,
+        portfolio ? projectFields + ' achievements impact caseStudy' : projectFields,
+      ),
+      skills: source.skills ?? [],
+    };
+    for (const key of ['startDate', 'endDate']) {
+      if (source[key]) expected[key] = date(source[key]);
+    }
+    assert.deepEqual(project, expected);
+    assert.ok(!projectIds.has(project.id), 'Duplicate project ID: ' + project.id);
+    projectIds.add(project.id);
+  };
+
+  assert.equal(profile.schemaVersion, 1);
+  if (profile.sourceCommitSha !== undefined) assert.match(profile.sourceCommitSha, /^[\da-f]{40}$/);
+  if (/^[\da-f]{40}$/i.test(process.env.GITHUB_SHA ?? '')) {
+    assert.equal(profile.sourceCommitSha, process.env.GITHUB_SHA.toLowerCase());
+  }
+  const profileFields =
+    'id name title summary description location workAuthorization email phone profiles specialization';
+  assert.deepEqual(select(profile, profileFields), select(cv, profileFields));
+  const fields = Object.keys(select(cv, profileFields)).concat(
+    'schemaVersion',
+    'skills',
+    'experiences',
+    'projects',
+    'aiProjectIds',
+    'education',
+    'languages',
+    ...(profile.sourceCommitSha === undefined ? [] : ['sourceCommitSha']),
+  );
+  assert.deepEqual(Object.keys(profile).sort(), fields.sort());
+  assert.deepEqual(
+    profile.skills,
+    cv.skills.map(({ id, name }) => ({ id, name })),
+  );
+  assert.deepEqual(profile.languages, cv.languages ?? []);
+  assert.equal(profile.experiences.length, cv.experiences.length);
+  assert.equal(new Set(profile.experiences.map(({ id }) => id)).size, cv.experiences.length);
+  for (const [index, source] of cv.experiences.entries()) {
+    const { projects, ...role } = profile.experiences[index];
+    assert.deepEqual(role, {
+      ...select(
+        source,
+        'id jobTitle companyName companyNameLocal companyDescription location link careerNote',
+      ),
+      startDate: date(source.startDate),
+      endDate: date(source.endDate) ?? null,
+      description: source.shotDescription,
+      keyFeatures: source.keyFeatures ?? [],
+      skills: source.skills ?? [],
+    });
+    assert.equal(projects.length, (source.projects ?? []).length);
+    for (const [projectIndex, project] of (source.projects ?? []).entries()) {
+      assertProject(projects[projectIndex], project);
+    }
+  }
+  assert.equal(profile.projects.length, (cv.projects ?? []).length);
+  for (const [index, project] of (cv.projects ?? []).entries()) {
+    assertProject(profile.projects[index], project, true);
+  }
+  assert.deepEqual(
+    profile.aiProjectIds,
+    cv.ai.projects.map(({ id }) => id),
+  );
+  assert.ok(
+    profile.aiProjectIds.every((id) => projectIds.has(id)),
+    'An AI project reference is unresolved',
+  );
+  assert.deepEqual(
+    profile.education,
+    (cv.educations ?? []).map((school) => ({
+      ...select(school, 'id institutionName degree description location link'),
+      startDate: date(school.startDate),
+      ...(school.endDate ? { endDate: date(school.endDate) } : {}),
+    })),
+  );
+});
+
 test('featured projects render their summaries in static HTML', async () => {
   const { document } = new JSDOM(await readFile('dist/projects/index.html', 'utf8')).window;
   const section = document.querySelector('[aria-labelledby="case-studies"]');
