@@ -131,16 +131,35 @@ export const ResumeProjects: React.FC<ResumeProjectProperties> = ({
                     </span>
                   </button>
 
-                  <div hidden={!isExpanded} className="mt-3">
-                    <div
-                      className={`rounded-xl border border-slate-800 bg-slate-950/60 p-4 ${
-                        doesMatchHighlightedSkill ? 'shadow-inner shadow-teal-500/10' : ''
-                      }`}
-                    >
-                      <div className="prose prose-sm prose-invert prose-slate max-w-none">
-                        <MarkdownRenderer content={project.description} />
+                  {showDetails && project.caseStudy && (
+                    <dl className="mt-3 space-y-2 text-sm leading-6 text-slate-300">
+                      <div>
+                        <dt className="inline font-semibold text-slate-100">Problem </dt>
+                        <dd className="inline">{project.caseStudy.problem}</dd>
                       </div>
-                    </div>
+                      <div>
+                        <dt className="inline font-semibold text-slate-100">Solution </dt>
+                        <dd className="inline">{project.description}</dd>
+                      </div>
+                      <div>
+                        <dt className="inline font-semibold text-slate-100">Outcome </dt>
+                        <dd className="inline">{project.caseStudy.outcome}</dd>
+                      </div>
+                    </dl>
+                  )}
+
+                  <div hidden={!isExpanded} className="mt-3">
+                    {!(showDetails && project.caseStudy) && (
+                      <div
+                        className={`rounded-xl border border-slate-800 bg-slate-950/60 p-4 ${
+                          doesMatchHighlightedSkill ? 'shadow-inner shadow-teal-500/10' : ''
+                        }`}
+                      >
+                        <div className="prose prose-sm prose-invert prose-slate max-w-none">
+                          <MarkdownRenderer content={project.description} />
+                        </div>
+                      </div>
+                    )}
 
                     {showDetails && (
                       <div className="mt-4 space-y-4">

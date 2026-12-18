@@ -17,7 +17,8 @@ export const ResumeEducation = () => {
             <li className="" key={index}>
               <h3 className="text-base">{edu.degree}</h3>
               <p>
-                {edu.institutionName} — {edu.location}
+                {edu.institutionName}
+                {edu.location && ', ' + edu.location}
               </p>
               <p>{formatPeriod(edu.startDate, edu.endDate)}</p>
               {edu.description && <p>{edu.description}</p>}

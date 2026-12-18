@@ -1,4 +1,4 @@
-# Mykola Diachok — CV / Resume
+# Mykola Diachok | CV / Resume
 
 This repository contains my personal **CV / resume website**.
 
@@ -39,6 +39,11 @@ build the site and verify navigation in the generated HTML. Open
 GitHub Actions runs these checks on pull requests and pushes to branches other
 than `gh-pages`. Only successful runs on `master` publish the site.
 
+CI also extracts text from both generated PDFs with PyMuPDF and checks it against
+the shared CV data. To run the same check locally, install `pymupdf==1.28.2`
+with `python -m pip install pymupdf==1.28.2`, set `CV_VERIFY_PDF_TEXT=1`,
+and run `npm run check`.
+
 ### Build
 
 ```bash
@@ -66,12 +71,12 @@ from the Actions tab with `master` selected.
 
 ## Project structure (high level)
 
-- `src/pages/index.astro` — the entry page (SEO-friendly wrapper + React hydration)
-- `src/layouts/BaseLayout.astro` — global `<head>` meta tags, Open Graph, JSON-LD, Google Analytics
-- `src/app.tsx` — main React app
-- `src/components/` — UI blocks (header, experience, projects, etc.)
-- `src/data/` — CV data (experience/projects/skills)
-- `public/` — static assets (robots.txt, sitemap, images)
+- `src/pages/index.astro`: the entry page (SEO-friendly wrapper + React hydration)
+- `src/layouts/BaseLayout.astro`: global `<head>` meta tags, Open Graph, JSON-LD, Google Analytics
+- `src/app.tsx`: main React app
+- `src/components/`: UI blocks (header, experience, projects, etc.)
+- `src/data/`: CV data (experience/projects/skills)
+- `public/`: static assets (robots.txt, sitemap, images)
 
 ## License
 

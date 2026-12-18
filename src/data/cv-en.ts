@@ -20,8 +20,8 @@ export const cvEn: Cv = {
     linkedIn: 'https://www.linkedin.com/in/mykola-d-5999b913',
     github: 'https://github.com/MykolaDiachok',
   },
-  location: 'Zagreb, Croatia',
-  workAuthorization: 'Authorized to work in Croatia',
+  location: 'Rijeka, Croatia',
+  workAuthorization: 'Authorized to work in the EU',
   specialization: [
     '.NET',
     'React',
@@ -145,6 +145,12 @@ export const cvEn: Cv = {
     },
     {
       id: 'retail-1c-suite',
+      caseStudy: {
+        problem:
+          'Stores needed to keep checkout running when they lost their connection to the central system and reconcile sales, supplier deliveries, and stock across locations.',
+        outcome:
+          'Checkout continued even when stores lost their connection to the central system. Finance gained consolidated reporting and automated reconciliation.',
+      },
       name: 'Retail Chain Back&Front Office Suite',
       role: 'Solution Architect & Engineering Lead',
       description:
@@ -161,7 +167,7 @@ export const cvEn: Cv = {
         'Windows Services',
       ],
       achievements: [
-        'Synced multiple registers per shop with resilient queue processing so each checkout lane stayed online even during WAN outages.',
+        'Built a queue to sync registers in each store and keep checkout running if the store lost its connection to the central system.',
         'Implemented supplier settlement workflows with contract-level price controls, credit notes, automated payment schedules, and multi-currency reconciliations.',
         'Automated payroll for sales staff, cashiers, and warehouse teams using sales KPIs, attendance, and incentive rules baked into 1C.',
         'Delivered near-real-time stock snapshots for backroom, shop floor, and central warehouse, enabling precise replenishment and shrinkage detection.',
@@ -197,6 +203,12 @@ export const cvEn: Cv = {
     },
     {
       id: 'access-card-issuance-kiosk',
+      caseStudy: {
+        problem:
+          'Employee badge issuance required identity verification, accurate personnel data, and an audit trail.',
+        outcome:
+          'The kiosk supported self-service card issuance with directory-backed identity lookup, controlled printing, and auditable records.',
+      },
       name: 'Access Card Issuance Kiosk (AD-integrated)',
       role: 'Lead Engineer',
       description:
@@ -221,7 +233,7 @@ export const cvEn: Cv = {
     },
     {
       id: 'adeept-car-robot',
-      name: 'Adeept Car — Kids-Friendly Robot Car (Pet Project)',
+      name: 'Adeept Car: Robot Car for Kids (Pet Project)',
       role: 'Creator / Full Stack Hobby Engineer',
       description:
         'Built a small robot-car project based on the Adeept platform to make a reliable, kid-friendly toy that’s easy to control and fun to experiment with. Focused on safe interaction, predictable behavior, and straightforward setup so kids could play without constant adult “debugging”.\n\nRepository: https://github.com/MykolaDiachok/adeept-car',
@@ -244,10 +256,10 @@ export const cvEn: Cv = {
     },
     {
       id: 'megahome-smart-home',
-      name: 'MegaHome — Smart Home Automation (Arduino + Raspberry Pi)',
+      name: 'MegaHome: Smart Home Automation (Arduino + Raspberry Pi)',
       role: 'Creator / Hardware-Software Engineer (Pet Project)',
       description:
-        'Designed and built a working smart-home automation system using Arduino controllers and Raspberry Pi as the orchestration hub. The system provided centralized control over lighting, heating, floor heating, air conditioning, air quality monitoring, and other household automations — all integrated into Apple HomeKit for a seamless iOS experience.\n\nRepository: https://github.com/MykolaDiachok/megahome',
+        'Designed and built a working smart-home automation system using Arduino controllers and Raspberry Pi as the orchestration hub. The system provided centralized control over lighting, heating, floor heating, air conditioning, air quality monitoring, and other household automations. I connected them to Apple HomeKit so they could be controlled from iOS.\n\nRepository: https://github.com/MykolaDiachok/megahome',
       skills: [
         'Arduino',
         'Raspberry Pi',

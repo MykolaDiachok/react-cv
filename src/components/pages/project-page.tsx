@@ -15,6 +15,8 @@ const ProjectPageBody: React.FC = () => {
   const headingId = 'project-workspace-heading';
   const { resume } = useResume();
   const topLevelProjects = resume.projects ?? [];
+  const caseStudies = topLevelProjects.filter((project) => project.caseStudy);
+  const otherProjects = topLevelProjects.filter((project) => !project.caseStudy);
   const hasProjects = topLevelProjects.length > 0;
   const introMarkdown =
     'Independent projects in retail, automation and robotics. Select a project to see what I built, how it works and the results.';
@@ -39,9 +41,18 @@ const ProjectPageBody: React.FC = () => {
 
           {hasProjects ? (
             <div className="mt-6 space-y-10">
-              <section aria-label="Cross-company initiatives" className="space-y-3">
-                <ResumeProjects projects={topLevelProjects} showDetails />
-              </section>
+              {caseStudies.length > 0 && (
+                <section aria-labelledby="case-studies">
+                  <h2 id="case-studies">Featured projects</h2>
+                  <ResumeProjects projects={caseStudies} showDetails />
+                </section>
+              )}
+              {otherProjects.length > 0 && (
+                <section aria-labelledby="other-projects">
+                  <h2 id="other-projects">Other projects</h2>
+                  <ResumeProjects projects={otherProjects} showDetails />
+                </section>
+              )}
             </div>
           ) : (
             <p className="mt-6 text-sm text-slate-300">
